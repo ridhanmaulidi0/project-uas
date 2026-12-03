@@ -111,11 +111,11 @@ flutter analyze
 
 > **Aturan Server (Git Workflow Tim 5 Orang):**
 
-1. **`main` selalu stabil** — `main` hanya berisi versi yang sudah jalan. Jangan coding langsung di `main`.
-2. **Branch per fitur** — Tiap orang kerja di branch `feature/<nama-fitur>` masing-masing.
-3. **Isolasi folder fitur** — Tiap fitur punya folder sendiri di `lib/features/<nama-fitur>/`. Jangan sentuh folder fitur teman.
-4. **Wajib Pull Request** — Merge ke `main` lewat pull request, setelah dites.
-5. **File bersama lewat PR** — File bersama (`main.dart`, routes, `pubspec.yaml`) diubah lewat pull request, bukan diam-diam.
+1. **`main` selalu stabil:** `main` hanya berisi versi yang sudah jalan. Jangan coding langsung di `main`.
+2. **Branch per fitur:** Tiap orang kerja di branch `feature/<nama-fitur>` masing-masing.
+3. **Isolasi folder fitur:** Tiap fitur punya folder sendiri di `lib/features/<nama-fitur>/`. Jangan sentuh folder fitur teman.
+4. **Wajib Pull Request:** Merge ke `main` lewat pull request, setelah dites.
+5. **File bersama lewat PR:** File bersama (`main.dart`, routes, `pubspec.yaml`) diubah lewat pull request, bukan diam-diam.
 
 ```bash
 # Contoh mulai mengerjakan fitur baru
