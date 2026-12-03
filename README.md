@@ -1,17 +1,24 @@
-# project_uas
+# Project UAS
 
-A new Flutter project.
+### Nama Anggota Kelompok
 
-## Getting Started
+ - Ahmad Norrouhy
+ - Damsi
+ - Muhammad Husain Haekal
+ - Nanda Alrezel Rifanie
+ - Ridhan Maulidi
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## Flutter
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Project Flutter (`project_uas`, Flutter 3.50.1, Dart 3.14.0).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Cara jalanin:
+
+```
+flutter pub get
+flutter run
+```
+
+Struktur fitur tim ada di `lib/features/<nama-fitur>/`, tiap anggota kerja di branch `feature/<nama-fitur>` masing-masing.
