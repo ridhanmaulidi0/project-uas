@@ -8,79 +8,89 @@
 ![iOS](https://img.shields.io/badge/iOS-555555?style=for-the-badge&logo=apple&logoColor=white)
 ![Web](https://img.shields.io/badge/Web-FF9800?style=for-the-badge&logo=googlechrome&logoColor=white)
 
-Project Flutter untuk Ujian Akhir Semester, dibuat tim 5 orang. Satu codebase, satu repo, satu fitur per orang.
+Project Flutter untuk Ujian Akhir Semester oleh tim 5 orang. Satu codebase, satu repo, satu fitur per orang.
 
 </div>
 
+---
+
 ![TEAM](assets/h-team.svg)
 
-| Nama | Fitur |
-| --- | --- |
-| Ahmad Norrouhy | TBD |
-| Damsi | TBD |
-| Muhammad Husain Haekal | TBD |
-| Nanda Alrezel Rifanie | TBD |
-| Ridhan Maulidi | TBD |
+| No | Nama | Fitur |
+| :-: | :--- | :--- |
+| 1 | Ahmad Norrouhy | *TBD* |
+| 2 | Damsi | *TBD* |
+| 3 | Muhammad Husain Haekal | *TBD* |
+| 4 | Nanda Alrezel Rifanie | *TBD* |
+| 5 | Ridhan Maulidi | *TBD* |
 
 ![TECH STACK](assets/h-stack.svg)
 
 ![Tech Stack](assets/tech-stack.svg)
 
 | Teknologi | Keterangan |
-| --- | --- |
-| Flutter 3.50.1 | Framework UI |
-| Dart 3.14.0 | Bahasa pemrograman |
-| Android / iOS / Web | Target build |
+| :--- | :--- |
+| **Flutter 3.50.1** | Framework UI |
+| **Dart 3.14.0** | Bahasa pemrograman |
+| **Android / iOS / Web** | Target build |
 
 ![FEATURES](assets/h-features.svg)
 
-1. **Fitur 1** - diisi tim
-2. **Fitur 2** - diisi tim
-3. **Fitur 3** - diisi tim
-4. **Fitur 4** - diisi tim
-5. **Fitur 5** - diisi tim
+1. **Fitur 1** - *diisi tim*
+2. **Fitur 2** - *diisi tim*
+3. **Fitur 3** - *diisi tim*
+4. **Fitur 4** - *diisi tim*
+5. **Fitur 5** - *diisi tim*
 
-> Daftar fitur di atas masih slot kosong. Isi tiap slot begitu pembagian fitur tim sudah diputuskan, jangan mengarang deskripsi aplikasi di sini.
+> [!NOTE]
+> Daftar fitur di atas masih berupa slot kosong. Isi tiap slot setelah pembagian fitur tim diputuskan, jangan mengarang deskripsi aplikasi di sini.
 
 ![SETUP](assets/h-setup.svg)
 
+**Prasyarat:** Flutter SDK `3.50.1` (atau versi yang kompatibel) dan Dart `3.14.0`.
+
 ```bash
+# 1. Install dependencies
 flutter pub get
+
+# 2. Jalankan aplikasi
 flutter run
+
+# 3. Cek analisis kode
 flutter analyze
 ```
 
-Syarat: Flutter SDK 3.50.1 atau yang kompatibel, Dart 3.14.0.
-
 ![STRUCTURE](assets/h-structure.svg)
 
-```
-lib/
-  main.dart
-  features/
-    <nama-fitur>/
-      ...
-test/
-  widget_test.dart
-assets/
-  header.svg
-  h-team.svg
-  h-stack.svg
-  h-features.svg
-  h-setup.svg
-  h-structure.svg
-  h-workflow.svg
-  tech-stack.svg
-  footer.svg
+```text
+├── lib/
+│   ├── main.dart
+│   └── features/
+│       └── <nama-fitur>/
+│           └── ...
+├── test/
+│   └── widget_test.dart
+└── assets/
+    ├── header.svg
+    ├── h-team.svg
+    ├── h-stack.svg
+    ├── h-features.svg
+    ├── h-setup.svg
+    ├── h-structure.svg
+    ├── h-workflow.svg
+    ├── tech-stack.svg
+    └── footer.svg
 ```
 
 ![WORKFLOW](assets/h-workflow.svg)
 
-- `main` hanya berisi versi yang sudah jalan. Jangan coding langsung di `main`.
-- Tiap orang kerja di branch `feature/<nama-fitur>` masing-masing.
-- Tiap fitur punya folder sendiri di `lib/features/<nama-fitur>/`. Jangan sentuh folder fitur teman.
-- Merge ke `main` lewat pull request, setelah dites.
-- File bersama (`main.dart`, routes, `pubspec.yaml`) diubah lewat pull request, bukan diam-diam.
+- **Jaga `main` tetap stabil:** branch `main` hanya berisi versi yang sudah berjalan. Jangan coding langsung di `main`.
+- **Gunakan branch fitur:** tiap anggota bekerja di branch `feature/<nama-fitur>` masing-masing.
+- **Isolasi folder fitur:** tiap fitur memiliki folder sendiri di `lib/features/<nama-fitur>/`. Jangan mengubah folder fitur anggota lain.
+- **Merge lewat Pull Request:** lakukan merge ke `main` melalui PR setelah fitur selesai dites.
+- **Koordinasi file bersama:** perubahan pada file bersama (`main.dart`, routes, `pubspec.yaml`) wajib melalui Pull Request, bukan diubah langsung secara diam-diam.
+
+---
 
 <div align="center">
 
