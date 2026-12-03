@@ -1,26 +1,50 @@
 <svg viewBox="0 0 800 260" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-  <rect width="800" height="260" fill="#FFFFFF"/>
-  <rect x="24" y="24" width="140" height="140" fill="#FFFFFF" stroke="#000000" stroke-width="4"/>
-  <rect x="24" y="24" width="140" height="14" fill="#000000"/>
-  <text x="94" y="96" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" fill="#000000" text-anchor="middle">Flutter</text>
-  <text x="94" y="128" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#666666" text-anchor="middle">3.50.1</text>
-  <rect x="176" y="24" width="140" height="140" fill="#FFFFFF" stroke="#000000" stroke-width="4"/>
-  <rect x="176" y="24" width="140" height="14" fill="#000000"/>
-  <text x="246" y="96" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" fill="#000000" text-anchor="middle">Dart</text>
-  <text x="246" y="128" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#666666" text-anchor="middle">3.14.0</text>
-  <rect x="328" y="24" width="140" height="140" fill="#FFFFFF" stroke="#000000" stroke-width="4"/>
-  <rect x="328" y="24" width="140" height="14" fill="#000000"/>
-  <text x="398" y="96" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" fill="#000000" text-anchor="middle">Android</text>
-  <text x="398" y="128" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#666666" text-anchor="middle">TARGET</text>
-  <rect x="480" y="24" width="140" height="140" fill="#FFFFFF" stroke="#000000" stroke-width="4"/>
-  <rect x="480" y="24" width="140" height="14" fill="#000000"/>
-  <text x="550" y="96" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" fill="#000000" text-anchor="middle">iOS</text>
-  <text x="550" y="128" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#666666" text-anchor="middle">TARGET</text>
-  <rect x="632" y="24" width="140" height="140" fill="#FFFFFF" stroke="#000000" stroke-width="4"/>
-  <rect x="632" y="24" width="140" height="14" fill="#000000"/>
-  <text x="702" y="96" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" fill="#000000" text-anchor="middle">Web</text>
-  <text x="702" y="128" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#666666" text-anchor="middle">TARGET</text>
-  <line x1="24" y1="200" x2="776" y2="200" stroke="#000000" stroke-width="4"/>
-  <text x="24" y="236" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#333333" letter-spacing="2">SATU CODEBASE &#8212; TIGA TARGET BUILD</text>
-  <circle cx="748" cy="228" r="12" fill="#000000"/>
+  <style>
+    .label { font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 900; fill: #222222; text-anchor: middle; }
+    .sub { font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; fill: #555555; text-anchor: middle; }
+    .init { font-family: Arial, Helvetica, sans-serif; font-size: 34px; font-weight: 900; fill: #FFFFFF; stroke: #000000; stroke-width: 1.5px; paint-order: stroke; text-anchor: middle; }
+  </style>
+  <rect width="800" height="260" fill="#C6C6C6"/>
+  <rect x="8" y="8" width="784" height="244" fill="none" stroke="#555555" stroke-width="3"/>
+  <rect x="8" y="8" width="784" height="4" fill="#FFFFFF"/>
+  <g>
+    <rect x="70" y="50" width="110" height="110" fill="#8B8B8B" stroke="#373737" stroke-width="3"/>
+    <rect x="78" y="58" width="94" height="94" fill="#02569B"/>
+    <rect x="78" y="58" width="94" height="20" fill="#4A9ED6"/>
+    <text x="125" y="126" class="init">F</text>
+    <text x="125" y="188" class="label">Flutter</text>
+    <text x="125" y="208" class="sub">3.50.1</text>
+  </g>
+  <g>
+    <rect x="200" y="50" width="110" height="110" fill="#8B8B8B" stroke="#373737" stroke-width="3"/>
+    <rect x="208" y="58" width="94" height="94" fill="#0175C2"/>
+    <rect x="208" y="58" width="94" height="20" fill="#4FB3E8"/>
+    <text x="255" y="126" class="init">D</text>
+    <text x="255" y="188" class="label">Dart</text>
+    <text x="255" y="208" class="sub">3.14.0</text>
+  </g>
+  <g>
+    <rect x="330" y="50" width="110" height="110" fill="#8B8B8B" stroke="#373737" stroke-width="3"/>
+    <rect x="338" y="58" width="94" height="94" fill="#3DDC84"/>
+    <rect x="338" y="58" width="94" height="20" fill="#8CF5B8"/>
+    <text x="385" y="126" class="init">A</text>
+    <text x="385" y="188" class="label">Android</text>
+    <text x="385" y="208" class="sub">Target build</text>
+  </g>
+  <g>
+    <rect x="460" y="50" width="110" height="110" fill="#8B8B8B" stroke="#373737" stroke-width="3"/>
+    <rect x="468" y="58" width="94" height="94" fill="#555555"/>
+    <rect x="468" y="58" width="94" height="20" fill="#9A9A9A"/>
+    <text x="515" y="126" class="init">i</text>
+    <text x="515" y="188" class="label">iOS</text>
+    <text x="515" y="208" class="sub">Target build</text>
+  </g>
+  <g>
+    <rect x="590" y="50" width="110" height="110" fill="#8B8B8B" stroke="#373737" stroke-width="3"/>
+    <rect x="598" y="58" width="94" height="94" fill="#FF9800"/>
+    <rect x="598" y="58" width="94" height="20" fill="#FFC46B"/>
+    <text x="645" y="126" class="init">W</text>
+    <text x="645" y="188" class="label">Web</text>
+    <text x="645" y="208" class="sub">Target build</text>
+  </g>
 </svg>
