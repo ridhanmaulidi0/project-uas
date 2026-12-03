@@ -16,13 +16,15 @@ Project Flutter untuk Ujian Akhir Semester oleh tim 5 orang. Satu codebase, satu
 
 ![TEAM](assets/h-team.svg)
 
-| No | Nama | Fitur |
-| :-: | :--- | :--- |
-| 1 | Ahmad Norrouhy | *TBD* |
-| 2 | Damsi | *TBD* |
-| 3 | Muhammad Husain Haekal | *TBD* |
-| 4 | Nanda Alrezel Rifanie | *TBD* |
-| 5 | Ridhan Maulidi | *TBD* |
+![Team Tiers](assets/team-tiers.svg)
+
+| No | Nama | Tier | Fitur |
+| :-: | :--- | :--- | :--- |
+| 1 | Ahmad Norrouhy | Wood | *TBD* |
+| 2 | Damsi | Stone | *TBD* |
+| 3 | Muhammad Husain Haekal | Iron | *TBD* |
+| 4 | Nanda Alrezel Rifanie | Gold | *TBD* |
+| 5 | Ridhan Maulidi | Diamond | *TBD* |
 
 ![TECH STACK](assets/h-stack.svg)
 
@@ -78,6 +80,7 @@ flutter analyze
     ├── h-setup.svg
     ├── h-structure.svg
     ├── h-workflow.svg
+    ├── team-tiers.svg
     ├── tech-stack.svg
     └── footer.svg
 ```
