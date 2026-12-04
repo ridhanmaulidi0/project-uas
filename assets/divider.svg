@@ -1,12 +1,15 @@
-<svg viewBox="0 0 800 24" width="100%" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 800 28" width="100%" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
   <style>
-    @keyframes gemPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
-    @keyframes xpGlow { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+    @keyframes gemPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+    @keyframes xpWave { 0% { transform: translateX(0px); } 100% { transform: translateX(880px); } }
+    @keyframes dotHop { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
     .gem { animation: gemPulse 1.8s ease-in-out infinite; }
-    .xp-glow { animation: xpGlow 1.8s ease-in-out infinite; }
+    .xp-wave { animation: xpWave 2.8s linear infinite; }
+    .dot1 { animation: dotHop 1.4s ease-in-out infinite; }
+    .dot2 { animation: dotHop 1.4s ease-in-out 0.7s infinite; }
   </style>
-  <rect x="20" y="7" width="760" height="10" fill="#141414"/><rect x="22" y="9" width="756" height="6" fill="#2A3B1B"/><rect x="22" y="9" width="756" height="6" fill="#59C419" fill-opacity="0.88"/><rect class="xp-glow" x="22" y="9" width="756" height="2" fill="#99FF44"/><rect x="60" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="100" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="140" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="180" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="220" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="260" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="300" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="340" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="380" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="420" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="460" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="500" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="540" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="580" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="620" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="660" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="700" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="740" y="9" width="2" height="6" fill="#141414" fill-opacity="0.55"/>
-  <g transform="translate(400, 12)">
+  <defs><clipPath id="divClip"><rect x="22" y="11" width="756" height="6"/></clipPath></defs><rect x="20" y="9" width="760" height="10" fill="#141414"/><rect x="22" y="11" width="756" height="6" fill="#2A3B1B"/><rect x="22" y="11" width="756" height="6" fill="#59C419" fill-opacity="0.9"/><rect x="22" y="11" width="756" height="2" fill="#99FF44"/><g clip-path="url(#divClip)"><rect class="xp-wave" x="-60" y="11" width="90" height="6" fill="#F0FF8A" fill-opacity="0.75"/></g><rect x="60" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="100" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="140" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="180" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="220" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="260" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="300" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="340" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="380" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="420" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="460" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="500" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="540" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="580" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="620" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="660" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="700" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/><rect x="740" y="11" width="2" height="6" fill="#141414" fill-opacity="0.55"/>
+  <g transform="translate(400, 14)">
     <g class="gem">
       <rect x="-8" y="-8" width="16" height="16" fill="#141414"/>
       <rect x="-6" y="-6" width="12" height="12" fill="#1AA8B8"/>
@@ -14,4 +17,6 @@
       <rect x="-4" y="-4" width="4" height="4" fill="#FFFFFF"/>
     </g>
   </g>
+  <rect class="dot1" x="374" y="12" width="4" height="4" fill="#B8FF4A"/>
+  <rect class="dot2" x="422" y="12" width="4" height="4" fill="#B8FF4A"/>
 </svg>
