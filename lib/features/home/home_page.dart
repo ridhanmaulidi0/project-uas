@@ -1,7 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../input_nama/input_nama_page.dart';
 import '../pengacak_nama/pengacak_nama_page.dart';
+import '../update/update_checker.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -12,6 +15,46 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   List<String> names = [];
+
+  @override
+  void initState() {
+    super.initState();
+    if (!kIsWeb) {
+      _checkUpdate();
+    }
+  }
+
+  Future<void> _checkUpdate() async {
+    final info = await checkForUpdate();
+    if (!mounted || info == null) return;
+
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Update Tersedia'),
+        content: Text(
+          'Versi baru ${info.latestVersion} tersedia '
+          '(saat ini v$currentAppVersion). Unduh sekarang?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Nanti'),
+          ),
+          FilledButton(
+            onPressed: () {
+              Navigator.pop(context);
+              launchUrl(
+                Uri.parse(info.downloadUrl),
+                mode: LaunchMode.externalApplication,
+              );
+            },
+            child: const Text('Unduh Update'),
+          ),
+        ],
+      ),
+    );
+  }
 
   static const menus = [
     Menu(
