@@ -53,14 +53,14 @@
 
 | Crafting Slot | Fitur | Keterangan |
 | :---: | :--- | :--- |
-| `1` | **Fitur 1** | *diisi tim* |
-| `2` | **Fitur 2** | *diisi tim* |
-| `3` | **Fitur 3** | *diisi tim* |
-| `4` | **Fitur 4** | *diisi tim* |
-| `5` | **Fitur 5** | *diisi tim* |
+| `1` | **Input Nama** | Isi daftar nama |
+| `2` | **Bagi Kelompok** | Bagi nama ke kelompok |
+| `3` | **Urutan Presentasi** | Acak urutan presentasi |
+| `4` | **Pengacak Nama** | Pilih satu nama acak |
+| `5` | **Bagi Pasangan** | Bagi nama berpasangan |
 
 > [!NOTE]
-> Daftar fitur di atas masih slot kosong. Isi tiap slot begitu pembagian fitur tim sudah diputuskan, jangan mengarang deskripsi aplikasi di sini.
+> Aplikasi **BagiKelompok** tidak memakai database. Daftar nama hanya disimpan sementara selama aplikasi dibuka. Menu awal dan Input Nama dikerjakan Damsi, empat fitur lainnya dikerjakan anggota tim yang lain.
 
 ![XP Divider](assets/divider.svg)
 
