@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../input_nama/input_nama_page.dart';
+import '../pengacak_nama/pengacak_nama_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -53,6 +54,11 @@ class _HomePageState extends State<HomePage> {
       openInputNama();
     } else if (names.isEmpty) {
       showMessage('Isi nama dulu sebelum memakai menu lain');
+    } else if (menu.title == 'Pengacak Nama') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => PengacakNamaPage(names: names)),
+      );
     } else {
       showMessage('Menu ${menu.title} belum dibuat');
     }
