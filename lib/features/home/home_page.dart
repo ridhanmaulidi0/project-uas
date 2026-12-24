@@ -1,7 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
-class HomePage extends StatelessWidget {
+import '../input_nama/input_nama_page.dart';
+
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  List<String> names = [];
 
   static const menus = [
     Menu(
@@ -22,9 +31,31 @@ class HomePage extends StatelessWidget {
     ),
   ];
 
-  void showMessage(BuildContext context, String title) {
+  void showMessage(String message) {
     ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('Menu $title belum dibuat')));
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> openInputNama() async {
+    final result = await Navigator.push<List<String>>(
+      context,
+      MaterialPageRoute(builder: (_) => InputNamaPage(names: names)),
+    );
+
+    if (result != null) {
+      setState(() => names = result);
+    }
+  }
+
+  void openMenu(Menu menu) {
+    if (menu.title == 'Input Nama') {
+      openInputNama();
+    } else if (names.isEmpty) {
+      showMessage('Isi nama dulu sebelum memakai menu lain');
+    } else {
+      showMessage('Menu ${menu.title} belum dibuat');
+    }
   }
 
   Widget iconBox(IconData icon, {bool dark = false}) {
@@ -60,7 +91,7 @@ class HomePage extends StatelessWidget {
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
-        onTap: () => showMessage(context, menu.title),
+        onTap: () => openMenu(menu),
         child: Padding(
           padding: const EdgeInsets.all(18),
           child: wide
@@ -134,19 +165,23 @@ class HomePage extends StatelessWidget {
                 color: const Color(0xFFDCE7FF),
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.people_outline, size: 30),
-                  SizedBox(width: 14),
+                  const Icon(Icons.people_outline, size: 30),
+                  const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '0 nama terisi',
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                          '${names.length} nama terisi',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
-                        Text('Isi nama dulu sebelum memakai menu lain'),
+                        Text(
+                          names.isEmpty
+                              ? 'Isi nama dulu sebelum memakai menu lain'
+                              : 'Nama siap dipakai di menu lain',
+                        ),
                       ],
                     ),
                   ),
