@@ -53,11 +53,11 @@
 
 | Crafting Slot | Fitur | Keterangan |
 | :---: | :--- | :--- |
-| `1` | **Input Nama** | Isi atau ubah daftar nama, satu nama di setiap baris. Bagian Damsi, sudah selesai. |
-| `2` | **Bagi Kelompok** | Membagi daftar nama ke beberapa kelompok secara acak dan adil. Belum dikerjakan. |
-| `3` | **Urutan Presentasi** | Mengacak urutan nama untuk presentasi. Belum dikerjakan. |
-| `4` | **Pengacak Nama** | Memilih satu nama secara acak dari daftar. Belum dikerjakan. |
-| `5` | **Bagi Pasangan** | Membagi daftar nama menjadi pasangan secara acak. Belum dikerjakan. |
+| `1` | **Input Nama** | Isi daftar nama |
+| `2` | **Bagi Kelompok** | Bagi nama ke kelompok |
+| `3` | **Urutan Presentasi** | Acak urutan presentasi |
+| `4` | **Pengacak Nama** | Pilih satu nama acak |
+| `5` | **Bagi Pasangan** | Bagi nama berpasangan |
 
 > [!NOTE]
 > Aplikasi **BagiKelompok** tidak memakai database. Daftar nama hanya disimpan sementara selama aplikasi dibuka. Menu awal dan Input Nama dikerjakan Damsi, empat fitur lainnya dikerjakan anggota tim yang lain.
