@@ -26,9 +26,9 @@
 | Slot | Player | Fitur | Status |
 | :---: | :--- | :--- | :---: |
 | `01` | **Ahmad Norrouhy** | `TBD` | ![Pending](https://img.shields.io/badge/SLOT-OPEN-8B8B8B?style=flat-square&labelColor=2B2B2B) |
-| `02` | **Damsi** | `TBD` | ![Pending](https://img.shields.io/badge/SLOT-OPEN-8B8B8B?style=flat-square&labelColor=2B2B2B) |
+| `02` | **Damsi** | `Menu Awal & Input Nama` | ![Done](https://img.shields.io/badge/STATUS-DONE-4EA832?style=flat-square&labelColor=2B2B2B) |
 | `03` | **Muhammad Husain Haekal** | `TBD` | ![Pending](https://img.shields.io/badge/SLOT-OPEN-8B8B8B?style=flat-square&labelColor=2B2B2B) |
-| `04` | **Nanda Alrezel Rifanie** | `TBD` | ![Pending](https://img.shields.io/badge/SLOT-OPEN-8B8B8B?style=flat-square&labelColor=2B2B2B) |
+| `04` | **Nanda Alrezel Rifanie** | `Pengacak Nama` | ![Done](https://img.shields.io/badge/STATUS-DONE-4EA832?style=flat-square&labelColor=2B2B2B) |
 | `05` | **Ridhan Maulidi** | `TBD` | ![Pending](https://img.shields.io/badge/SLOT-OPEN-8B8B8B?style=flat-square&labelColor=2B2B2B) |
 
 ![XP Divider](assets/divider.svg)
@@ -93,6 +93,7 @@ flutter analyze
 │   └── features/
 │       ├── home/
 │       ├── input_nama/
+│       ├── pengacak_nama/
 │       └── <nama-fitur>/
 ├── test/
 │   └── widget_test.dart
