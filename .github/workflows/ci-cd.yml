@@ -6,15 +6,12 @@ on:
       - main
     tags:
       - 'v*'
-  pull_request:
-    branches:
-      - main
   workflow_dispatch:
     inputs:
       version:
-        description: 'Tag versi release (contoh: v1.0.0)'
-        required: true
-        default: 'v1.0.0'
+        description: 'Tag versi release (opsional, kosongkan untuk auto-increment)'
+        required: false
+        default: ''
         type: string
 
 permissions:
@@ -22,11 +19,49 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 jobs:
+  check-trigger:
+    name: Check Build Trigger (Every 4 Commits/PRs or Manual)
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - name: Checkout repository (with tags)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check commit count since last release
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            echo "Triggered manually or by version tag."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          LATEST_TAG=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)
+          if [ -z "$LATEST_TAG" ]; then
+            COUNT=$(git rev-list --count --first-parent HEAD)
+          else
+            COUNT=$(git rev-list --count --first-parent "${LATEST_TAG}..HEAD")
+          fi
+
+          echo "Commit/PR di main sejak ${LATEST_TAG:-awal}: ${COUNT}"
+          if [ "$COUNT" -ge 4 ]; then
+            echo "Target 4 commit/PR tercapai, menjalankan build dan release."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Belum mencapai 4 commit/PR (${COUNT}/4), build dilewati."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build-android:
     name: Build Android (APK)
+    needs: check-trigger
+    if: needs.check-trigger.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -61,6 +96,8 @@ jobs:
 
   build-windows:
     name: Build Windows (ZIP)
+    needs: check-trigger
+    if: needs.check-trigger.outputs.should_run == 'true'
     runs-on: windows-latest
     steps:
       - name: Checkout repository
@@ -90,6 +127,8 @@ jobs:
 
   build-ios:
     name: Build iOS (Unsigned IPA)
+    needs: check-trigger
+    if: needs.check-trigger.outputs.should_run == 'true'
     runs-on: macos-latest
     steps:
       - name: Checkout repository
@@ -151,7 +190,7 @@ jobs:
       - name: Determine release metadata
         id: meta
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.version }}" ]; then
             NEXT_TAG="${{ inputs.version }}"
           elif [[ "${{ github.ref }}" == refs/tags/v* ]]; then
             NEXT_TAG="${{ github.ref_name }}"
