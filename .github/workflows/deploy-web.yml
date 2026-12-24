@@ -31,7 +31,7 @@ jobs:
         run: flutter pub get
 
       - name: Build Web PWA
-        run: flutter build web --release --base-href /gh/ridhanmaulidi0/project-uas/gh-pages/
+        run: flutter build web --release --base-href /gh/ridhanmaulidi0/project-uas@gh-pages/
 
       - name: Publish to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
