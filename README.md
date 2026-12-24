@@ -8,6 +8,7 @@
 ![Dart](https://img.shields.io/badge/DART-3.14.0-0175C2?style=for-the-badge&logo=dart&logoColor=40C4FF&labelColor=2B2B2B)
 ![Android](https://img.shields.io/badge/ANDROID-APK-2E8B57?style=for-the-badge&logo=android&logoColor=5CE896&labelColor=2B2B2B)
 ![iOS](https://img.shields.io/badge/iOS-IPA-555555?style=for-the-badge&logo=apple&logoColor=FFFFFF&labelColor=2B2B2B)
+![Windows](https://img.shields.io/badge/WINDOWS-EXE-0078D6?style=for-the-badge&logo=windows&logoColor=FFFFFF&labelColor=2B2B2B)
 ![Web](https://img.shields.io/badge/WEB-BROWSER-D97706?style=for-the-badge&logo=googlechrome&logoColor=FFE082&labelColor=2B2B2B)
 ![Players](https://img.shields.io/badge/PLAYERS-5%2F5-4EA832?style=for-the-badge&labelColor=2B2B2B)
 
@@ -44,7 +45,7 @@
 | :--- | :--- | :--- |
 | **Flutter** | `3.50.1` | Framework UI |
 | **Dart** | `3.14.0` | Bahasa pemrograman |
-| **Target Build** | `Android` / `iOS` / `Web` | Multi-platform target |
+| **Target Build** | `Android` / `iOS` / `Windows` / `Web` | Multi-platform target |
 
 ![XP Divider](assets/divider.svg)
 
@@ -84,11 +85,15 @@ flutter analyze
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml
 ├── lib/
 │   ├── main.dart
 │   └── features/
+│       ├── home/
+│       ├── input_nama/
 │       └── <nama-fitur>/
-│           └── ...
 ├── test/
 │   └── widget_test.dart
 ├── assets/
@@ -111,11 +116,11 @@ flutter analyze
 
 > **Aturan Server (Git Workflow Tim 5 Orang):**
 
-1. **`main` selalu stabil** — `main` hanya berisi versi yang sudah jalan. Jangan coding langsung di `main`.
-2. **Branch per fitur** — Tiap orang kerja di branch `feature/<nama-fitur>` masing-masing.
-3. **Isolasi folder fitur** — Tiap fitur punya folder sendiri di `lib/features/<nama-fitur>/`. Jangan sentuh folder fitur teman.
-4. **Wajib Pull Request** — Merge ke `main` lewat pull request, setelah dites.
-5. **File bersama lewat PR** — File bersama (`main.dart`, routes, `pubspec.yaml`) diubah lewat pull request, bukan diam-diam.
+1. **`main` selalu stabil:** `main` hanya berisi versi yang sudah jalan. Jangan coding langsung di `main`.
+2. **Branch per fitur:** tiap orang kerja di branch `feature/<nama-fitur>` masing-masing.
+3. **Isolasi folder fitur:** tiap fitur punya folder sendiri di `lib/features/<nama-fitur>/`. Jangan sentuh folder fitur teman.
+4. **Wajib Pull Request:** merge ke `main` lewat pull request, setelah dites.
+5. **File bersama lewat PR:** file bersama (`main.dart`, routes, `pubspec.yaml`) diubah lewat pull request, bukan diam-diam.
 
 ```bash
 # Contoh mulai mengerjakan fitur baru
