@@ -16,6 +16,8 @@
 
 > **World Seed:** Project Flutter untuk **Ujian Akhir Semester**, dibuat tim **5 orang**.
 > Satu codebase, satu repo, satu fitur per orang.
+>
+> **Jalankan lewat web:** https://project-uas.pages.dev/
 
 </div>
 
