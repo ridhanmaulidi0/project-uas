@@ -27,8 +27,11 @@ void main() {
     await tester.tap(find.text('Input Nama'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Tulis satu nama di setiap baris.'), findsOneWidget);
-    await tester.enterText(find.byType(TextField), 'Damsi\nRidhan\nNanda');
+    expect(
+      find.text('Pisahkan nama dengan koma atau baris baru.'),
+      findsOneWidget,
+    );
+    await tester.enterText(find.byType(TextField), 'Damsi, Nanda, Ridhan');
     await tester.pump();
     expect(find.text('3 nama terisi'), findsOneWidget);
 
