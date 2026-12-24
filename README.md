@@ -24,7 +24,7 @@
 ![TEAM](assets/h-team.svg)
 
 | Slot | Player | Fitur | Status |
-| :---: | :--- | :--- | :---: |
+| :---: | :---: | :---: | :---: |
 | `01` | **Ahmad Norrouhy** | `TBD` | ![Pending](https://img.shields.io/badge/SLOT-OPEN-8B8B8B?style=flat-square&labelColor=2B2B2B) |
 | `02` | **Damsi** | `Menu Awal & Input Nama` | ![Done](https://img.shields.io/badge/STATUS-DONE-4EA832?style=flat-square&labelColor=2B2B2B) |
 | `03` | **Muhammad Husain Haekal** | `TBD` | ![Pending](https://img.shields.io/badge/SLOT-OPEN-8B8B8B?style=flat-square&labelColor=2B2B2B) |
@@ -42,7 +42,7 @@
 </div>
 
 | Item | Versi / Target | Keterangan |
-| :--- | :--- | :--- |
+| :---: | :---: | :---: |
 | **Flutter** | `3.50.1` | Framework UI |
 | **Dart** | `3.14.0` | Bahasa pemrograman |
 | **Target Build** | `Android` / `iOS` / `Windows` / `Web` | Multi-platform target |
@@ -52,7 +52,7 @@
 ![FEATURES](assets/h-features.svg)
 
 | Crafting Slot | Fitur | Keterangan |
-| :---: | :--- | :--- |
+| :---: | :---: | :---: |
 | `1` | **Input Nama** | Isi daftar nama |
 | `2` | **Bagi Kelompok** | Bagi nama ke kelompok |
 | `3` | **Urutan Presentasi** | Acak urutan presentasi |
@@ -60,7 +60,7 @@
 | `5` | **Bagi Pasangan** | Bagi nama berpasangan |
 
 > [!NOTE]
-> Aplikasi **BagiKelompok** tidak memakai database. Daftar nama hanya disimpan sementara selama aplikasi dibuka. Menu awal dan Input Nama dikerjakan Damsi, empat fitur lainnya dikerjakan anggota tim yang lain.
+> Aplikasi **BagiKelompok** tidak memakai database; daftar nama hanya tersimpan sementara selama aplikasi dibuka. Menu Awal dan Input Nama dikerjakan Damsi, Pengacak Nama oleh Nanda, dan 3 fitur lainnya oleh anggota tim lain.
 
 ![XP Divider](assets/divider.svg)
 
