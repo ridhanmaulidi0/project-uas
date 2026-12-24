@@ -31,7 +31,9 @@ jobs:
         run: flutter pub get
 
       - name: Build Web PWA
-        run: flutter build web --release --base-href /gh/ridhanmaulidi0/project-uas@gh-pages/
+        run: |
+          flutter build web --release --base-href /gh/ridhanmaulidi0/project-uas@gh-pages/
+          sed -i 's|<base href="[^"]*">|<base href="./">|' build/web/index.html
 
       - name: Publish to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
@@ -41,3 +43,9 @@ jobs:
           publish_branch: gh-pages
           force_orphan: true
           commit_message: 'ci: publish web PWA dari ${{ github.sha }}'
+
+      - name: Purge CDN cache
+        run: |
+          for file in index.html flutter_bootstrap.js main.dart.js manifest.json flutter_service_worker.js; do
+            curl -fsSL "https://purge.jsdelivr.net/gh/ridhanmaulidi0/project-uas@gh-pages/$file" || true
+          done
