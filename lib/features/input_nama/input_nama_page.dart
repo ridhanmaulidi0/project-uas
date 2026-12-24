@@ -26,7 +26,7 @@ class _InputNamaPageState extends State<InputNamaPage> {
 
   List<String> get names {
     return controller.text
-        .split('\n')
+        .split(RegExp(r'[,\n]'))
         .map((name) => name.trim())
         .where((name) => name.isNotEmpty)
         .toList();
@@ -42,7 +42,7 @@ class _InputNamaPageState extends State<InputNamaPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Tulis satu nama di setiap baris.',
+              'Pisahkan nama dengan koma atau baris baru.',
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
@@ -57,7 +57,7 @@ class _InputNamaPageState extends State<InputNamaPage> {
               maxLines: null,
               onChanged: (_) => setState(() {}),
               decoration: const InputDecoration(
-                hintText: 'Contoh:\nDamsi\nRidhan\nNanda',
+                hintText: 'Contoh: Damsi, Nanda, Ridhan',
                 filled: true,
                 fillColor: Colors.white,
                 border: OutlineInputBorder(
