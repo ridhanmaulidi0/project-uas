@@ -42,5 +42,28 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Menu Bagi Kelompok belum dibuat'), findsOneWidget);
+
+    await tester.tap(find.text('Pengacak Nama'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Belum diacak'), findsOneWidget);
+    expect(find.text('3 nama tersedia'), findsOneWidget);
+
+    await tester.tap(find.text('Tanpa pengulangan'));
+    await tester.pump();
+    expect(find.text('3 dari 3 nama tersisa'), findsOneWidget);
+
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.text('Acak Nama'));
+      await tester.pump();
+    }
+
+    expect(find.text('0 dari 3 nama tersisa'), findsOneWidget);
+    expect(find.text('Riwayat Terpilih (3)'), findsOneWidget);
+
+    await tester.tap(find.text('Reset'));
+    await tester.pump();
+    expect(find.text('Belum diacak'), findsOneWidget);
+    expect(find.text('3 dari 3 nama tersisa'), findsOneWidget);
   });
 }
