@@ -7,16 +7,21 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: deploy-web
+  group: pages
   cancel-in-progress: false
 
 jobs:
   deploy:
-    name: Build and Publish Web PWA
+    name: Build and Deploy Web PWA
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,21 +36,16 @@ jobs:
         run: flutter pub get
 
       - name: Build Web PWA
-        run: |
-          flutter build web --release --base-href /gh/ridhanmaulidi0/project-uas@gh-pages/
-          sed -i 's|<base href="[^"]*">|<base href="./">|' build/web/index.html
+        run: flutter build web --release --base-href /project-uas/
 
-      - name: Publish to gh-pages branch
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build/web
-          publish_branch: gh-pages
-          force_orphan: true
-          commit_message: 'ci: publish web PWA dari ${{ github.sha }}'
+          path: build/web
 
-      - name: Purge CDN cache
-        run: |
-          for file in index.html flutter_bootstrap.js main.dart.js manifest.json flutter_service_worker.js; do
-            curl -fsSL "https://purge.jsdelivr.net/gh/ridhanmaulidi0/project-uas@gh-pages/$file" || true
-          done
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
