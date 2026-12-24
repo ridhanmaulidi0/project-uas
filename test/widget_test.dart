@@ -1,9 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:project_uas/features/update/update_checker.dart';
 import 'package:project_uas/main.dart';
 
 void main() {
+  test('Perbandingan versi update berjalan dengan benar', () {
+    expect(isNewerVersion('v1.0.1', '1.0.0'), isTrue);
+    expect(isNewerVersion('v1.0.10', '1.0.2'), isTrue);
+    expect(isNewerVersion('v2.0.0', '1.9.9'), isTrue);
+    expect(isNewerVersion('v1.0.0', '1.0.0'), isFalse);
+    expect(isNewerVersion('v1.0.0', '1.0.1'), isFalse);
+  });
+
   testWidgets('Menu awal dan Input Nama berjalan', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
