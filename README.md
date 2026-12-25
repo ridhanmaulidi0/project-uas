@@ -9,6 +9,8 @@
 ![Android](https://img.shields.io/badge/ANDROID-APK-2E8B57?style=for-the-badge&logo=android&logoColor=5CE896&labelColor=2B2B2B)
 ![Web](https://img.shields.io/badge/WEB-BROWSER-D97706?style=for-the-badge&logo=googlechrome&logoColor=FFE082&labelColor=2B2B2B)
 ![Players](https://img.shields.io/badge/PLAYERS-5%2F5-4EA832?style=for-the-badge&labelColor=2B2B2B)
+![License](https://img.shields.io/badge/LICENSE-MIT-7C3AED?style=for-the-badge&labelColor=2B2B2B)
+[![CI Check](https://github.com/ridhanmaulidi0/project-uas/actions/workflows/ci-check.yml/badge.svg)](https://github.com/ridhanmaulidi0/project-uas/actions/workflows/ci-check.yml)
 
 <br/>
 
