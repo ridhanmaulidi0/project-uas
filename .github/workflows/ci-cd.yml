@@ -1,4 +1,4 @@
-name: CI/CD Multi-Platform Build & Release
+name: CI/CD Android Build & Release
 
 on:
   push:
@@ -111,76 +111,11 @@ jobs:
           name: release-android
           path: project-uas-android.apk
 
-  build-windows:
-    name: Build Windows (ZIP)
-    needs: check-trigger
-    if: needs.check-trigger.outputs.should_run == 'true'
-    runs-on: windows-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Build Windows
-        run: flutter build windows --release --build-name=${{ needs.check-trigger.outputs.app_version }} --dart-define=APP_VERSION=${{ needs.check-trigger.outputs.app_version }}
-
-      - name: Zip Windows build
-        shell: pwsh
-        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath project-uas-windows.zip
-
-      - name: Upload Windows artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-windows
-          path: project-uas-windows.zip
-
-  build-ios:
-    name: Build iOS (Unsigned IPA)
-    needs: check-trigger
-    if: needs.check-trigger.outputs.should_run == 'true'
-    runs-on: macos-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Build iOS (no codesign)
-        run: flutter build ios --release --no-codesign --build-name=${{ needs.check-trigger.outputs.app_version }} --dart-define=APP_VERSION=${{ needs.check-trigger.outputs.app_version }}
-
-      - name: Package Unsigned IPA
-        run: |
-          mkdir -p Payload
-          cp -r build/ios/iphoneos/Runner.app Payload/
-          zip -r project-uas-ios-unsigned.ipa Payload
-
-      - name: Upload iOS artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-ios
-          path: project-uas-ios-unsigned.ipa
-
   publish-release:
-    name: Publish GitHub Release (Android & Windows)
+    name: Publish GitHub Release (Android)
     needs:
       - check-trigger
       - build-android
-      - build-windows
     if: (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))) || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
@@ -194,12 +129,6 @@ jobs:
           name: release-android
           path: release-artifacts
 
-      - name: Download Windows artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: release-windows
-          path: release-artifacts
-
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -209,25 +138,3 @@ jobs:
           make_latest: true
           generate_release_notes: true
           files: release-artifacts/*
-
-  attach-ios-release:
-    name: Attach iOS to GitHub Release
-    needs:
-      - publish-release
-      - build-ios
-    if: (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))) || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Download iOS artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: release-ios
-          path: release-ios
-
-      - name: Attach iOS IPA to existing release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ needs.publish-release.outputs.tag }}
-          files: release-ios/*

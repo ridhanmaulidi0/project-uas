@@ -7,8 +7,6 @@
 ![Flutter](https://img.shields.io/badge/FLUTTER-3.50.1-02569B?style=for-the-badge&logo=flutter&logoColor=54C5F8&labelColor=2B2B2B)
 ![Dart](https://img.shields.io/badge/DART-3.14.0-0175C2?style=for-the-badge&logo=dart&logoColor=40C4FF&labelColor=2B2B2B)
 ![Android](https://img.shields.io/badge/ANDROID-APK-2E8B57?style=for-the-badge&logo=android&logoColor=5CE896&labelColor=2B2B2B)
-![iOS](https://img.shields.io/badge/iOS-IPA-555555?style=for-the-badge&logo=apple&logoColor=FFFFFF&labelColor=2B2B2B)
-![Windows](https://img.shields.io/badge/WINDOWS-EXE-0078D6?style=for-the-badge&logo=windows&logoColor=FFFFFF&labelColor=2B2B2B)
 ![Web](https://img.shields.io/badge/WEB-BROWSER-D97706?style=for-the-badge&logo=googlechrome&logoColor=FFE082&labelColor=2B2B2B)
 ![Players](https://img.shields.io/badge/PLAYERS-5%2F5-4EA832?style=for-the-badge&labelColor=2B2B2B)
 
@@ -49,7 +47,7 @@
 | :---: | :---: | :---: |
 | **Flutter** | `3.50.1` | Framework UI |
 | **Dart** | `3.14.0` | Bahasa pemrograman |
-| **Target Build** | `Android` / `iOS` / `Windows` / `Web` | Multi-platform target |
+| **Target Build** | `Android` / `Web` | Android dan browser |
 
 </div>
 
